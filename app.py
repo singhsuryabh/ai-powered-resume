@@ -23,6 +23,13 @@ from database import (
 )
 
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), ".env"), override=True)
+
+# Support Streamlit Cloud secrets
+try:
+    if "ANTHROPIC_API_KEY" in st.secrets:
+        os.environ["ANTHROPIC_API_KEY"] = st.secrets["ANTHROPIC_API_KEY"]
+except Exception:
+    pass
 init_db()
 
 # ── Page config ───────────────────────────────────────────────────────────────
